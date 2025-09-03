@@ -9,8 +9,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.orm.hibernate5.HibernateTemplate;
 import com.sai.spring.springhibernate.entities.Employee;
 
-
-
 @Component("employeeDaoImpl")
 public class EmployeeDaoImpl implements EmployeeDao {
 

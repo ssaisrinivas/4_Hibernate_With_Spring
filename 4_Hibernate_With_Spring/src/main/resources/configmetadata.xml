@@ -21,42 +21,52 @@
 
   http://www.springframework.org/schema/tx/spring-tx.xsd ">
 
-	<context:component-scan	base-package="com.sai.spring.springhibernate"/>
-		
-		<tx:annotation-driven/>
+	<context:component-scan
+		base-package="com.sai.spring.springhibernate" />
+
+	<tx:annotation-driven />
 
 
-	
-<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
-        <property name="driverClassName" value="com.mysql.jdbc.Driver"/>
-        <property name="url" value="jdbc:mysql://localhost:3306/springhibernate"/>
-        <property name="username" value="root"/>
-        <property name="password" value="root"/>
-    </bean>
 
-	<bean name="sessionFactory" class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
+	<bean id="dataSource"
+		class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName"
+			value="com.mysql.jdbc.Driver" />
+		<property name="url"
+			value="jdbc:mysql://localhost:3306/springhibernate" />
+		<property name="username" value="root" />
+		<property name="password" value="root" />
+	</bean>
+
+	<bean name="sessionFactory"
+		class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
 
 		<property name="dataSource">
 			<ref bean="dataSource" />
 		</property>
 
-		<!-- <property name="hibernateProperties">
+		<!-- <property name="hibernateProperties"> <props> <prop key="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</prop> 
+			<prop key="hibernate.show_sql">true</prop> </props> </property> -->
+
+		<property name="hibernateProperties">
 			<props>
 				<prop key="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</prop>
 				<prop key="hibernate.show_sql">true</prop>
+				<prop key="hibernate.jdbc.batch_size">20</prop>
 			</props>
-		</property> -->
+		</property>
 
-	<property name="hibernateProperties">
-		<props>
-			<prop key="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</prop>
-			<prop key="hibernate.show_sql">true</prop>
-			<prop key="hibernate.jdbc.batch_size">20</prop>
-		</props>
-	</property>
+		<property name="annotatedClasses">
+			<value>com.sai.spring.springhibernate.entities.Employee</value>
+		</property>
 
-		<property name="annotatedClasses">  
-		<value>com.sai.spring.springhibernate.entities.Employee</value>
+	</bean>
+
+	<bean name="transactionManager"
+		class="org.springframework.orm.hibernate5.HibernateTransactionManager"
+		autowire="byName">
+		<property name="sessionFactory">
+			<ref bean="sessionFactory" />
 		</property>
 
 	</bean>
@@ -66,15 +76,6 @@
 		<property name="sessionFactory">
 			<ref bean="sessionFactory" />
 		</property>
-		
-	</bean>
 
-	<bean name="transactionManager"
-		class="org.springframework.orm.hibernate5.HibernateTransactionManager"
-		autowire="byName">
-		<property name="sessionFactory">
-			<ref bean="sessionFactory" />
-		</property>
-		 
-</bean>
+	</bean>
 </beans>

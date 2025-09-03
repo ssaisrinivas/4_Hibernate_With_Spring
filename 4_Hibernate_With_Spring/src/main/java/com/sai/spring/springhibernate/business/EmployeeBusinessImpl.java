@@ -11,7 +11,7 @@ import com.sai.spring.springhibernate.entities.Employee;
 @Component("employeeBusinessImpl")
 public class EmployeeBusinessImpl implements EmployeeBusiness {
 
-	@Autowired	
+	@Autowired
 	private EmployeeDao employeeDao;
 
 	@Override
